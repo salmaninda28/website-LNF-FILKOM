@@ -1,173 +1,296 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lost & Found FILKOM</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>
-    <style>
-        body { font-family: 'Poppins', sans-serif; }
-        .drag-over { border-color: #F09B37 !important; background-color: #FEF3E2 !important; }
-        #toast {
-            position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(80px);
-            background: #1a1a1a; color: white; padding: 14px 28px; border-radius: 50px; font-size: 14px;
-            z-index: 9999; transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), opacity 0.3s;
-            opacity: 0; pointer-events: none; white-space: nowrap;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda - L&F FILKOM</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            /* Sesuai UI Kit */
+            'primary-amber': '#855300',     /* Warna Teks Utama / L&F FILKOM / Heading */
+            'container-amber': '#E5A432',   /* Warna Tombol Utama (Cari, Lapor, Kirim) */
+            'secondary-brown': '#695D4A',   /* Warna Teks Sekunder / Deskripsi */
+            'surface-max': '#E2E2E2',       /* Background Input / Card Border */
+            'surface-bg': '#FFFDF9',        /* Background cream tipis bersih khas mockup */
+            
+            /* Badge Status */
+            'status-found': '#DCFCE7',      /* Hijau Found */
+            'text-found': '#15803D',
+            'status-lost': '#FEE2E2',       /* Merah Lost */
+            'text-lost': '#B91C1C',
+            'status-solved': '#E2E2E2',     /* Abu Solved */
+            'text-solved': '#555555'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
         }
-        #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-        @keyframes fadeInUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-        .card-new { animation: fadeInUp 0.4s ease forwards; }
-    </style>
+      }
+    }
+  </script>
 </head>
-<body class="bg-gray-50 min-h-screen text-gray-700">
+<body class="bg-surface-bg font-sans text-stone-800 min-h-screen flex flex-col justify-between antialiased">
 
-    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md shadow-sm">
-        <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="text-xl font-bold text-[#F09B37]">L&F FILKOM</div>
-            <div class="flex gap-6 text-sm font-medium">
-                <a href="#barang-section" class="hover:text-[#F09B37] transition">Daftar Barang</a>
-                <a href="#lapor-section" class="hover:text-[#F09B37] transition text-[#F09B37]">Buat Laporan</a>
-            </div>
+  <nav class="bg-white/90 border-b border-stone-100 backdrop-blur-md sticky top-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+      <div class="flex justify-between h-20 items-center">
+        <div class="flex-shrink-0 flex items-center">
+          <span class="text-[#E5A432] font-bold text-xl tracking-wider">L & F FILKOM</span>
         </div>
-    </nav>
-
-    <div class="max-w-5xl mx-auto px-6 py-10 flex flex-col gap-16">
         
-        <div id="barang-section" class="scroll-mt-24">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-                <div>
-                    <h2 class="text-2xl font-bold text-gray-800">Daftar Laporan Terbaru</h2>
-                    <p class="text-xs text-gray-400 mt-0.5">Membantu menemukan kembali barang yang terpisah</p>
-                </div>
-                <div class="relative w-full md:w-72">
-                    <input id="search-input" oninput="filterItems()" type="text" placeholder="Cari nama atau lokasi..." class="w-full pl-10 pr-4 py-2 bg-white border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-[#F09B37] outline-none transition">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-400 absolute left-3.5 top-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                    </svg>
-                </div>
-            </div>
-
-            <div id="items-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-6"></div>
-
-            <div class="mt-6 text-right">
-                <a href="#" onclick="showAllItems(event)" class="text-sm font-semibold text-[#F09B37] hover:underline inline-flex items-center gap-1">
-                    Lihat Semua Laporan Barang &rarr;
-                </a>
-            </div>
+        <div class="hidden md:flex space-x-8 text-sm">
+          <a href="index.html" class="border-b-2 border-container-amber text-primary-amber font-bold py-1 transition-all duration-300">Beranda</a>
+          <a href="barang.html" class="text-secondary-brown hover:text-primary-amber font-semibold py-1 transition-all duration-300">Barang</a>
+          <a href="#form-section" class="text-secondary-brown hover:text-primary-amber font-semibold py-1 transition-all duration-300">Posting</a>
         </div>
 
-        <div id="semua-barang" class="scroll-mt-24 hidden border-t border-gray-200 pt-10">
-            <div class="flex items-center justify-between mb-6">
-                <h2 class="text-2xl font-bold text-gray-800">Semua Laporan Barang</h2>
-                <button onclick="hideAllItems()" class="text-sm font-medium text-gray-400 hover:text-gray-600 flex items-center gap-1 transition">
-                    &larr; Sembunyikan
-                </button>
-            </div>
-            <div id="all-items-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
+        <div class="md:hidden">
+          <button onclick="toggleMobileMenu()" class="text-primary-amber focus:outline-none transition-colors duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+          </button>
         </div>
-
-        <div id="lapor-section" class="scroll-mt-24 border-t border-gray-200 pt-10">
-            <div class="text-center max-w-md mx-auto mb-8">
-                <h2 class="text-2xl font-bold text-gray-800">Buat Laporan Baru</h2>
-                <p class="text-xs text-gray-400 mt-1">Pilih kategori pelaporan di bawah untuk mengunggah informasi barang hilang atau temuan.</p>
-                
-                <div class="inline-flex bg-gray-100 p-1.5 rounded-full mt-5 gap-1">
-                    <button id="btn-tipe-hilang" onclick="setTipe('hilang')" class="px-6 py-2.5 rounded-full font-semibold text-sm bg-[#F09B37] text-white transition-all">Barang Hilang</button>
-                    <button id="btn-tipe-temuan" onclick="setTipe('temuan')" class="px-6 py-2.5 rounded-full font-semibold text-sm bg-gray-100 text-gray-400 transition-all">Barang Temuan</button>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-3xl shadow-xl border border-gray-100 max-w-2xl mx-auto p-6 md:p-10">
-                
-                <div id="form-hilang" class="space-y-5">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-500 mb-1.5">Nama Barang <span class="text-red-500">*</span></label>
-                            <input id="nama-hilang" type="text" placeholder="Contoh: Kunci Motor Beat" class="w-full p-3 bg-gray-50 border border-gray-100 rounded-xl text-sm outline-none focus:ring-2 focus:ring-[#F09B37] transition">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-500 mb-1.5">Tanggal Hilang <span class="text-red-500">*</span></label>
-                            <input id="tanggal-hilang" type="text" placeholder="Pilih tanggal..." class="w-full p-3 bg-gray-50 border border-gray-100 rounded-xl text-sm outline-none focus:ring-2 focus:ring-[#F09B37] transition">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-500 mb-1.5">Nomor WhatsApp Aktif <span class="text-red-500">*</span></label>
-                        <input id="wa-hilang" type="tel" placeholder="Contoh: 08123456789" class="w-full p-3 bg-gray-50 border border-gray-100 rounded-xl text-sm outline-none focus:ring-2 focus:ring-[#F09B37] transition">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-500 mb-1.5">Deskripsi / Ciri Khusus</label>
-                        <textarea id="deskripsi-hilang" rows="3" placeholder="Sebutkan ciri-ciri unik barang agar mudah dikenali..." class="w-full p-3 bg-gray-50 border border-gray-100 rounded-xl text-sm outline-none resize-none focus:ring-2 focus:ring-[#F09B37] transition"></textarea>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-500 mb-1.5">Foto Barang (Opsional)</label>
-                        <div id="upload-zone-hilang" ondragover="handleDragOver(event, 'hilang')" ondragleave="handleDragLeave(event, 'hilang')" ondrop="handleDrop(event, 'hilang')" class="border-2 border-dashed border-gray-200 rounded-2xl p-6 text-center cursor-pointer hover:border-[#F09B37] transition bg-gray-50 relative">
-                            <input type="file" id="file-hilang" accept="image/*" onchange="handleFileSelect(event, 'hilang')" class="absolute inset-0 opacity-0 cursor-pointer">
-                            <div id="placeholder-hilang" class="space-y-1">
-                                <p class="text-xs font-medium text-gray-500">Klik untuk unggah atau seret foto ke sini</p>
-                                <p class="text-[10px] text-gray-400">Format PNG, JPG maks 5MB</p>
-                            </div>
-                            <div id="preview-container-hilang" class="hidden grid grid-cols-2 gap-2"></div>
-                        </div>
-                    </div>
-                    <button onclick="submitItem('hilang')" class="w-full bg-[#F09B37] text-white p-3.5 rounded-full font-bold text-sm hover:bg-[#e08c2a] transition shadow-md shadow-[#F09B37]/20">Kirim Laporan Kehilangan</button>
-                </div>
-
-                <div id="form-temuan" class="space-y-5 hidden">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-500 mb-1.5">Nama Barang Ditemukan <span class="text-red-500">*</span></label>
-                            <input id="nama-temuan" type="text" placeholder="Contoh: Tumbler Corkcicle" class="w-full p-3 bg-gray-50 border border-gray-100 rounded-xl text-sm outline-none focus:ring-2 focus:ring-[#F09B37] transition">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-500 mb-1.5">Lokasi Penemuan <span class="text-red-500">*</span></label>
-                            <input id="lokasi-temuan" type="text" placeholder="Contoh: Meja R. Kelas F.3.2" class="w-full p-3 bg-gray-50 border border-gray-100 rounded-xl text-sm outline-none focus:ring-2 focus:ring-[#F09B37] transition">
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-500 mb-1.5">Tanggal Ditemukan <span class="text-red-500">*</span></label>
-                            <input id="tanggal-temuan" type="text" placeholder="Pilih tanggal..." class="w-full p-3 bg-gray-50 border border-gray-100 rounded-xl text-sm outline-none focus:ring-2 focus:ring-[#F09B37] transition">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-500 mb-1.5">Nomor WhatsApp Penemu <span class="text-red-500">*</span></label>
-                            <input id="wa-temuan" type="tel" placeholder="Contoh: 08123456789" class="w-full p-3 bg-gray-50 border border-gray-100 rounded-xl text-sm outline-none focus:ring-2 focus:ring-[#F09B37] transition">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-500 mb-1.5">Kode Pengaman / Pin Verifikasi <span class="text-red-500">*</span></label>
-                        <input id="kode-temuan" type="text" placeholder="Buat kode acak bebas (Contoh: 4D8G) untuk pencocokan pemilik asli" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-mono outline-none focus:ring-2 focus:ring-[#F09B37] transition">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-500 mb-1.5">Keterangan Tambahan</label>
-                        <textarea id="deskripsi-temuan" rows="3" placeholder="Informasi detail serah terima / kondisi botol saat ditemukan..." class="w-full p-3 bg-gray-50 border border-gray-100 rounded-xl text-sm outline-none resize-none focus:ring-2 focus:ring-[#F09B37] transition"></textarea>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-500 mb-1.5">Foto Barang Temuan (Opsional)</label>
-                        <div id="upload-zone-temuan" ondragover="handleDragOver(event, 'temuan')" ondragleave="handleDragLeave(event, 'temuan')" ondrop="handleDrop(event, 'temuan')" class="border-2 border-dashed border-gray-200 rounded-2xl p-6 text-center cursor-pointer hover:border-[#F09B37] transition bg-gray-50 relative">
-                            <input type="file" id="file-temuan" accept="image/*" onchange="handleFileSelect(event, 'temuan')" class="absolute inset-0 opacity-0 cursor-pointer">
-                            <div id="placeholder-temuan" class="space-y-1">
-                                <p class="text-xs font-medium text-gray-500">Klik untuk unggah atau seret foto ke sini</p>
-                                <p class="text-[10px] text-gray-400">Format PNG, JPG maks 5MB</p>
-                            </div>
-                            <div id="preview-container-temuan" class="hidden grid grid-cols-2 gap-2"></div>
-                        </div>
-                    </div>
-                    <button onclick="submitItem('temuan')" class="w-full bg-[#F09B37] text-white p-3.5 rounded-full font-bold text-sm hover:bg-[#e08c2a] transition shadow-md shadow-[#F09B37]/20">Edisi / Publikasikan Temuan</button>
-                </div>
-
-            </div>
-        </div>
-
+      </div>
     </div>
 
-    <div id="toast"></div>
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-stone-100 px-6 py-4 space-y-3 shadow-inner">
+      <a href="index.html" class="block text-primary-amber font-bold py-1">Beranda</a>
+      <a href="barang.html" class="block text-secondary-brown hover:text-primary-amber font-semibold py-1">Barang</a>
+      <a href="#form-section" class="block text-secondary-brown hover:text-primary-amber font-semibold py-1" onclick="toggleMobileMenu()">Posting</a>
+    </div>
+  </nav>
 
-    <script src="script.js"></script>
+  <main class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-12 flex-grow w-full space-y-16">
+    
+    <div class="flex flex-col lg:flex-row justify-between items-center gap-12 py-4">
+      <div class="flex-1 space-y-6 text-center lg:text-left">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-primary-amber leading-tight tracking-tight">
+          Lost & Found Center:<br/>
+          <span class="text-[#E5A432]">Kami Siap Membantu</span>
+        </h1>
+        <p class="text-secondary-brown text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+          Platform resmi untuk memudahkan civitas akademika FILKOM UB menemukan barang yang hilang atau melaporkan barang yang ditemukan di area kampus.
+        </p>
+        <div class="pt-2 flex flex-wrap justify-center lg:justify-start gap-4">
+          <a href="barang.html" class="px-8 py-3 bg-[#F59E0B] hover:bg-[#D98706] text-[#613B00] font-bold rounded-lg text-center transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+            Lihat Barang
+          </a>
+          <a href="#form-section" class="px-8 py-3 bg-[#F59E0B] hover:bg-[#D98706] text-[#613B00] font-bold rounded-lg text-center transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+            Lapor Barang
+          </a>
+        </div>
+      </div>
+      <div class="flex-1 w-full flex justify-center lg:justify-end">
+        <div class="w-full max-w-[624px] h-[340px] overflow-hidden rounded-2xl shadow-xl">
+          <img class="w-full h-full object-cover transform hover:scale-103 transition-transform duration-500" src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=800&q=80" alt="Hero Illustration" />
+        </div>
+      </div>
+    </div>
+
+    <div class="w-full p-8 bg-white rounded-2xl shadow-sm border border-stone-100 space-y-4">
+      <div class="space-y-1">
+        <h2 class="text-primary-amber text-xl font-bold tracking-tight">Cari Barang</h2>
+        <p class="text-secondary-brown text-xs sm:text-sm">Cari barangmu berdasarkan nama</p>
+      </div>
+      <div class="relative flex items-center">
+        <input type="text" placeholder="Cari nama barang (misal: Kunci Motor, KTM, Flashdisk...)" class="w-full h-14 bg-[#FFB95F]/20 border border-transparent rounded-xl pl-5 pr-16 text-sm focus:outline-none focus:ring-2 focus:ring-container-amber focus:bg-white transition-all duration-300 text-stone-800 placeholder-stone-500">
+        <button class="absolute right-2.5 h-10 w-10 bg-[#F59E0B] hover:bg-[#D98706] text-[#613B00] rounded-lg flex items-center justify-center transition-all duration-300 shadow-sm transform active:scale-95 cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="size-5"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.604 10.604Z" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="w-full space-y-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <div class="bg-white rounded-2xl p-5 border border-stone-100 shadow-sm flex flex-col justify-between hover:shadow-md transition-all duration-300 group">
+          <div class="space-y-4">
+            <div class="relative rounded-xl overflow-hidden h-52 bg-stone-100">
+              <img src="https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=500&q=80" alt="Kunci Motor" class="w-full h-full object-cover opacity-50 group-hover:scale-102 transition-transform duration-500">
+              <span class="absolute top-4 left-4 bg-status-solved text-text-solved text-xs font-bold px-4 py-1.5 rounded-full shadow-sm tracking-widest">SOLVED</span>
+            </div>
+            <div class="space-y-2 opacity-60">
+              <h3 class="text-stone-900 text-lg font-bold capitalize">kunci motor</h3>
+              <div class="space-y-1 text-secondary-brown text-xs sm:text-sm">
+                <div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg>gedung G-2.1</div>
+                <div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>16 April 2026</div>
+              </div>
+            </div>
+          </div>
+          <div class="pt-5">
+            <span class="block text-center w-full px-4 py-2.5 bg-stone-100 text-stone-400 text-sm font-bold rounded-lg border border-stone-200 select-none">Selesai</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-stone-100 shadow-sm flex flex-col justify-between hover:shadow-md transition-all duration-300 group">
+          <div class="space-y-4">
+            <div class="relative rounded-xl overflow-hidden h-52 bg-stone-100">
+              <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=500&q=80" alt="iPhone" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-4 left-4 bg-red-100 text-red-700 text-xs font-bold px-4 py-1.5 rounded-full shadow-sm tracking-widest">LOST</span>
+            </div>
+            <div class="space-y-2">
+              <h3 class="text-stone-900 text-lg font-bold">iPhone 13 Black</h3>
+              <div class="space-y-1 text-secondary-brown text-xs sm:text-sm">
+                <div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg>Kantin FILKOM</div>
+                <div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>17 April 2026</div>
+              </div>
+            </div>
+          </div>
+          <div class="pt-5">
+            <a href="detail-lost.html" class="inline-block text-center w-full px-4 py-2.5 bg-primary-amber hover:bg-[#6b4200] text-white text-sm font-bold rounded-lg transition-all duration-300 shadow-sm active:scale-[0.98] bg-[#855300] hover:bg-[#6b4200]">Lihat Detail</a>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-stone-100 shadow-sm flex flex-col justify-between hover:shadow-md transition-all duration-300 group">
+          <div class="space-y-4">
+            <div class="relative rounded-xl overflow-hidden h-52 bg-stone-100">
+              <img src="https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=500&q=80" alt="Dompet" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-4 left-4 bg-[#DCFCE7] text-[#15803D] text-xs font-bold px-4 py-1.5 rounded-full shadow-sm tracking-widest z-10">FOUND</span>
+            </div>
+            <div class="space-y-2">
+              <h3 class="text-stone-900 text-lg font-bold">Dompet Kulit Cokelat</h3>
+              <div class="space-y-1 text-secondary-brown text-xs sm:text-sm">
+                <div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg>Perpustakaan Lt. 2</div>
+                <div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>15 April 2026</div>
+              </div>
+            </div>
+          </div>
+          <div class="pt-5">
+            <a href="detail-found.html" class="inline-block text-center w-full px-4 py-2.5 bg-primary-amber hover:bg-[#6b4200] text-white text-sm font-bold rounded-lg transition-all duration-300 shadow-sm active:scale-[0.98] bg-[#855300] hover:bg-[#6b4200]">Lihat Detail</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="flex justify-end pt-2">
+        <a href="barang.html" class="text-secondary-brown hover:text-primary-amber font-bold text-sm flex items-center gap-2 transition-colors duration-300 group">
+          Lihat Lebih Banyak 
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="size-4 transform group-hover:translate-x-1 transition-transform duration-300"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+        </a>
+      </div>
+    </div>
+
+    <div id="form-section" class="max-w-3xl mx-auto space-y-6 pt-8">
+      <div class="space-y-2 text-center sm:text-left">
+        <h2 id="form-title" class="text-primary-amber text-3xl font-bold tracking-tight">Laporkan Barang Hilang</h2>
+        <p class="text-secondary-brown text-sm leading-relaxed">Bantu civitas akademika menemukan barang mereka kembali dengan mengisi detail di bawah ini.</p>
+      </div>
+
+      <div class="p-6 sm:p-8 bg-white rounded-2xl shadow-sm border border-stone-100 space-y-8">
+        
+        <div class="p-1 bg-stone-100 rounded-xl inline-flex gap-1 w-full sm:w-auto">
+          <button id="tab-hilang" onclick="switchForm('hilang')" class="flex-1 sm:flex-none px-6 py-2.5 bg-white text-primary-amber rounded-lg text-sm font-bold shadow-sm transition-all duration-300 cursor-pointer">
+            Barang Hilang
+          </button>
+          <button id="tab-temuan" onclick="switchForm('temuan')" class="flex-1 sm:flex-none px-6 py-2.5 text-stone-500 hover:text-stone-800 text-sm font-semibold transition-all duration-300 cursor-pointer">
+            Barang Temuan
+          </button>
+        </div>
+
+        <form class="space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="space-y-2">
+              <label class="flex items-center gap-2 text-stone-800 text-sm font-semibold">Nama Barang</label>
+              <input type="text" placeholder="Contoh: Kunci Motor Vario" class="w-full h-12 px-4 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-container-amber focus:border-container-amber transition-all duration-300 text-stone-800 bg-stone-50/30">
+            </div>
+            
+            <div class="space-y-2">
+              <label class="flex items-center gap-2 text-stone-800 text-sm font-semibold">Tanggal Kejadian</label>
+              <input type="date" class="w-full h-12 px-4 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-container-amber focus:border-container-amber transition-all duration-300 text-stone-800 bg-stone-50/30">
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label class="flex items-center gap-2 text-stone-800 text-sm font-semibold">Lokasi Terakhir Terlihat / Ditemukan</label>
+            <input type="text" placeholder="Gedung F, Musholla Al-Fath, Kantin, dll." class="w-full h-12 px-4 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-container-amber focus:border-container-amber transition-all duration-300 text-stone-800 bg-stone-50/30">
+          </div>
+
+          <div class="space-y-2">
+            <label class="flex items-center gap-2 text-stone-800 text-sm font-semibold">Deskripsi Detail</label>
+            <textarea rows="4" placeholder="Sebutkan ciri-ciri khusus seperti gantungan kunci, warna, atau kondisi fisik barang..." class="w-full p-4 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-container-amber focus:border-container-amber transition-all duration-300 text-stone-800 bg-stone-50/30"></textarea>
+          </div>
+
+          <div class="space-y-2">
+            <label class="flex items-center gap-2 text-stone-800 text-sm font-semibold">Kode Verifikasi Barang</label>
+            <input type="text" placeholder="Buat kode unik (misal: FILKOM123)" class="w-full h-12 px-4 border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-container-amber focus:border-container-amber transition-all duration-300 text-stone-800 bg-stone-50/30">
+          </div>
+
+          <div class="space-y-2">
+            <label class="flex items-center gap-2 text-stone-800 text-sm font-semibold">Foto Barang</label>
+            <label for="file-upload" class="w-full p-8 bg-stone-50 border-2 border-dashed border-[#695D4A] hover:border-container-amber rounded-xl flex flex-col justify-center items-center text-center cursor-pointer hover:bg-amber-50/20 transition-all duration-300 group">
+              <input type="file" id="file-upload" accept="image/png, image/jpeg" class="hidden">
+              <div class="size-12 bg-[#FFDDB8] rounded-full flex justify-center items-center mb-3 group-hover:scale-110 transition-transform duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="#855300" class="size-5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0 3 3m-3-3-3 3M6.75 19.5a4.5 4.5 0 0 1-1.41-8.775 5.25 5.25 0 0 1 10.233-2.33 3 3 0 0 1 3.758 3.848A3.752 3.752 0 0 1 18 19.5H6.75Z" /></svg>
+              </div>
+              <p class="text-stone-800 text-sm font-semibold">Klik atau drag foto barang ke sini</p>
+              <p class="text-stone-400 text-xs mt-1">Maksimal ukuran file 5MB (Format: JPG, PNG)</p>
+            </label>
+          </div>
+
+          <div class="space-y-2 pb-2">
+            <label class="flex items-center gap-2 text-stone-800 text-sm font-semibold">Kontak WhatsApp (Aktif)</label>
+            <div class="flex relative rounded-xl overflow-hidden border border-stone-200 bg-stone-50/30">
+              <span class="h-12 px-4 bg-stone-100 flex items-center justify-center text-stone-500 font-bold text-sm border-r border-stone-200">+62</span>
+              <input type="text" placeholder="81234567890" class="w-full h-12 px-4 text-sm focus:outline-none transition-all duration-300 text-stone-800 bg-transparent">
+            </div>
+          </div>
+
+          <button type="button" onclick="alert('Laporan Berhasil Terkirim!')" class="w-full h-13 bg-[#F59E0B] hover:bg-[#D98706] text-[#613B00] font-bold rounded-xl transition-all duration-300 shadow-md hover:shadow-lg transform active:scale-[0.99] cursor-pointer mt-2">
+            Kirim Laporan
+          </button>
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="bg-white border-t border-stone-100 mt-16">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-10 flex flex-col sm:flex-row justify-between items-center gap-6">
+      <div class="text-center sm:text-left">
+        <span class="text-container-amber font-bold text-lg tracking-wider">L & F FILKOM</span>
+        <p class="text-secondary-brown text-xs mt-1">© 2026 FILKOM UB. The Journey of Recovery.</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-6 text-xs text-secondary-brown font-medium">
+        <a href="index.html" class="hover:text-primary-amber transition-colors duration-300">Home</a>
+        <a href="barang.html" class="hover:text-primary-amber transition-colors duration-300">Items</a>
+        <a href="#form-section" class="hover:text-primary-amber transition-colors duration-300">Post</a>
+        <a href="#" class="hover:text-primary-amber transition-colors duration-300">Contact Person</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    function switchForm(type) {
+      const title = document.getElementById('form-title');
+      const tabHilang = document.getElementById('tab-hilang');
+      const tabTemuan = document.getElementById('tab-temuan');
+      
+      if (type === 'hilang') {
+        title.innerText = 'Laporkan Barang Hilang';
+        tabHilang.className = "flex-1 sm:flex-none px-6 py-2.5 bg-white text-primary-amber rounded-lg text-sm font-bold shadow-sm transition-all duration-300 cursor-pointer";
+        tabTemuan.className = "flex-1 sm:flex-none px-6 py-2.5 text-stone-500 hover:text-stone-800 text-sm font-semibold transition-all duration-300 cursor-pointer";
+      } else {
+        title.innerText = 'Laporkan Barang Temuan';
+        tabTemuan.className = "flex-1 sm:flex-none px-6 py-2.5 bg-white text-primary-amber rounded-lg text-sm font-bold shadow-sm transition-all duration-300 cursor-pointer";
+        tabHilang.className = "flex-1 sm:flex-none px-6 py-2.5 text-stone-500 hover:text-stone-800 text-sm font-semibold transition-all duration-300 cursor-pointer";
+      }
+    }
+  </script>
 </body>
 </html>

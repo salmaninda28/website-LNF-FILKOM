@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Barang - L&F FILKOM</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary-amber': '#855300',
+            'container-amber': '#E5A432',
+            'secondary-brown': '#695D4A',
+            'surface-bg': '#FAF9F6',
+            'status-found': '#DCFCE7',
+            'text-found': '#15803D',
+            'status-lost': '#FEE2E2',
+            'text-lost': '#B91C1C',
+            'status-solved': '#E2E2E2',
+            'text-solved': '#555555'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface-bg font-sans text-zinc-900 min-h-screen flex flex-col justify-between">
+
+  <nav class="bg-white/90 border-b border-stone-100 backdrop-blur-md sticky top-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+      <div class="flex justify-between h-20 items-center">
+        <div class="flex-shrink-0 flex items-center">
+          <span class="text-[#E5A432] font-bold text-xl tracking-wider">L & F FILKOM</span>
+        </div>
+        
+        <div class="hidden md:flex space-x-8 text-sm">
+          <a href="index.html" class="text-secondary-brown hover:text-primary-amber font-semibold py-1 transition-all duration-300">Beranda</a>
+          <a href="barang.html" class="border-b-2 border-container-amber text-primary-amber font-bold py-1 transition-all duration-300">Barang</a>
+          <a href="index.html#form-section" class="text-secondary-brown hover:text-primary-amber font-semibold py-1 transition-all duration-300">Posting</a>
+        </div>
+
+        <div class="md:hidden">
+          <button onclick="toggleMobileMenu()" class="text-primary-amber focus:outline-none transition-colors duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-stone-100 px-6 py-4 space-y-3 shadow-inner">
+      <a href="index.html" class="block text-primary-amber font-bold py-1">Beranda</a>
+      <a href="barang.html" class="block text-secondary-brown hover:text-primary-amber font-semibold py-1">Barang</a>
+      <a href="index.html#form-section" class="block text-secondary-brown hover:text-primary-amber font-semibold py-1" onclick="toggleMobileMenu()">Posting</a>
+    </div>
+  </nav>
+
+  <header class="bg-white border-b border-stone-200/50 relative overflow-hidden">
+    <div class="absolute w-80 h-80 -right-20 -top-20 bg-container-amber/10 rounded-full blur-3xl pointer-events-none"></div>
+    
+    <div class="max-w-7xl mx-auto px-6 py-10">
+      <div class="max-w-2xl space-y-2">
+        <h1 class="text-3xl font-bold text-zinc-900 tracking-tight">Cari Barang</h1>
+        <p class="text-stone-600 text-base leading-relaxed">
+          Temukan barang Anda yang hilang atau bantu kembalikan barang temuan di lingkungan FILKOM Universitas Brawijaya.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 py-8 flex-grow w-full space-y-8">
+    
+    <div class="p-6 bg-white rounded-xl border border-stone-200/60 shadow-sm space-y-4">
+      <div class="relative flex items-center">
+        <span class="absolute left-4 text-stone-400">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-5"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 1 5.196 5.196a7.5 7.5 0 0 1 10.604 10.604Z" /></svg>
+        </span>
+        <input type="text" placeholder="Cari nama barang (misal: Kunci Motor, KTM, Flashdisk...)" class="w-full h-11 pl-12 pr-4 bg-white border border-stone-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-container-amber transition">
+      </div>
+      
+      <div class="flex items-center gap-3">
+        <span class="text-stone-500 text-sm font-semibold">Status:</span>
+        <div class="p-1 bg-stone-100 rounded-lg flex items-center gap-1">
+          <button onclick="filterStatus('all')" id="btn-all" class="px-4 py-1.5 rounded-md text-xs font-bold tracking-wide transition shadow-sm bg-white text-primary-amber cursor-pointer">
+            Semua
+          </button>
+          <button onclick="filterStatus('lost')" id="btn-lost" class="px-4 py-1.5 rounded-md text-xs font-bold tracking-wide transition text-stone-600 hover:text-stone-900 cursor-pointer">
+            Hilang
+          </button>
+          <button onclick="filterStatus('found')" id="btn-found" class="px-4 py-1.5 rounded-md text-xs font-bold tracking-wide transition text-stone-600 hover:text-stone-900 cursor-pointer">
+            Ditemukan
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+      
+      <div class="item-card bg-white rounded-xl border border-stone-200 shadow-sm flex flex-col justify-between overflow-hidden hover:shadow-md transition duration-300" data-status="found">
+        <div class="relative h-48 bg-stone-100">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80" alt="Headphone Sony" class="w-full h-full object-cover">
+          <span class="absolute top-3 left-3 bg-[#DCFCE7] text-[#15803D] text-xs font-bold px-3 py-1.5 rounded-full shadow-sm tracking-wide">FOUND</span>
+        </div>
+        <div class="p-4 space-y-4">
+          <div class="space-y-1">
+            <h3 class="text-zinc-900 text-base font-bold truncate">Headphone Sony</h3>
+            <div class="flex items-center gap-2 text-stone-600 text-xs font-medium">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg>
+              Perpustakaan FILKOM, Lt. 2
+            </div>
+            <div class="flex items-center gap-2 text-stone-600 text-xs font-medium">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
+              24 Okt 2026
+            </div>
+          </div>
+          <a href="detail-found.html" class="block text-center w-full py-2.5 bg-[#855300] hover:bg-[#6c4300] text-white text-xs font-bold rounded-lg shadow-sm transition-all duration-150 active:scale-[0.97] cursor-pointer">Lihat Detail</a>
+        </div>
+      </div>
+
+      <div class="item-card bg-white rounded-xl border border-stone-200 shadow-sm flex flex-col justify-between overflow-hidden hover:shadow-md transition duration-300" data-status="lost">
+        <div class="relative h-48 bg-stone-100">
+          <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=500&q=80" alt="Kunci Vario" class="w-full h-full object-cover">
+          <span class="absolute top-3 left-3 bg-[#FEE2E2] text-[#B91C1C] text-xs font-bold px-3 py-1.5 rounded-full shadow-sm tracking-wide">LOST</span>
+        </div>
+        <div class="p-4 space-y-4">
+          <div class="space-y-1">
+            <h3 class="text-zinc-900 text-base font-bold truncate">Kunci Motor Honda Vario</h3>
+            <div class="flex items-center gap-2 text-stone-600 text-xs font-medium">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg>
+              Parkiran Gedung F
+            </div>
+            <div class="flex items-center gap-2 text-stone-600 text-xs font-medium">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
+              23 Okt 2026
+            </div>
+          </div>
+          <a href="detail-lost.html" class="block text-center w-full py-2.5 bg-[#855300] hover:bg-[#6c4300] text-white text-xs font-bold rounded-lg shadow-sm transition-all duration-150 active:scale-[0.97] cursor-pointer">Lihat Detail</a>
+        </div>
+      </div>
+
+      <div class="item-card bg-white rounded-xl border border-stone-200 shadow-sm flex flex-col justify-between overflow-hidden opacity-75" data-status="solved">
+        <div class="relative h-48 bg-stone-100">
+          <div class="absolute inset-0 bg-zinc-900/40 z-10 flex items-center justify-center">
+            <span class="bg-white/95 text-zinc-900 text-xs font-bold px-4 py-1.5 rounded-full shadow-md tracking-wider">SOLVED</span>
+          </div>
+          <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=500&q=80" alt="KTM" class="w-full h-full object-cover opacity-60">
+        </div>
+        <div class="p-4 space-y-4 opacity-60">
+          <div class="space-y-1">
+            <h3 class="text-zinc-900 text-base font-bold truncate line-through">KTM a.n. Tri Umar</h3>
+            <div class="flex items-center gap-2 text-stone-600 text-xs font-medium">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg>
+              Kantin FILKOM
+            </div>
+          </div>
+          <button disabled class="block text-center w-full py-2.5 bg-stone-200 text-stone-500 text-xs font-bold rounded-lg cursor-not-allowed">Selesai</button>
+        </div>
+      </div>
+
+      <div class="item-card bg-white rounded-xl border border-stone-200 shadow-sm flex flex-col justify-between overflow-hidden hover:shadow-md transition duration-300" data-status="found">
+        <div class="relative h-48 bg-stone-100">
+          <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=500&q=80" alt="Tumblr" class="w-full h-full object-cover">
+          <span class="absolute top-3 left-3 bg-[#DCFCE7] text-[#15803D] text-xs font-bold px-3 py-1.5 rounded-full shadow-sm tracking-wide">FOUND</span>
+        </div>
+        <div class="p-4 space-y-4">
+          <div class="space-y-1">
+            <h3 class="text-zinc-900 text-base font-bold truncate">Tumblr Corkcicle Black</h3>
+            <div class="flex items-center gap-2 text-stone-600 text-xs font-medium">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg>
+              Musholla Gedung G
+            </div>
+          </div>
+          <a href="detail-found.html" class="block text-center w-full py-2.5 bg-[#855300] hover:bg-[#6c4300] text-white text-xs font-bold rounded-lg shadow-sm transition-all duration-150 active:scale-[0.97] cursor-pointer">Lihat Detail</a>
+        </div>
+      </div>
+
+      <div class="item-card bg-white rounded-xl border border-stone-200 shadow-sm flex flex-col justify-between overflow-hidden hover:shadow-md transition duration-300" data-status="lost">
+        <div class="relative h-48 bg-stone-100">
+          <img src="https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=500&q=80" alt="Dompet" class="w-full h-full object-cover">
+          <span class="absolute top-3 left-3 bg-[#FEE2E2] text-[#B91C1C] text-xs font-bold px-3 py-1.5 rounded-full shadow-sm tracking-wide">LOST</span>
+        </div>
+        <div class="p-4 space-y-4">
+          <div class="space-y-1">
+            <h3 class="text-zinc-900 text-base font-bold truncate">Dompet Kulit Cokelat</h3>
+            <div class="flex items-center gap-2 text-stone-600 text-xs font-medium">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg>
+              Gedung A, R. 2.1
+            </div>
+          </div>
+          <a href="detail-lost.html" class="block text-center w-full py-2.5 bg-[#855300] hover:bg-[#6c4300] text-white text-xs font-bold rounded-lg shadow-sm transition-all duration-150 active:scale-[0.97] cursor-pointer">Lihat Detail</a>
+        </div>
+      </div>
+
+      <div class="item-card bg-white rounded-xl border border-stone-200 shadow-sm flex flex-col justify-between overflow-hidden hover:shadow-md transition duration-300" data-status="found">
+        <div class="relative h-48 bg-stone-100">
+          <img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=500&q=80" alt="Charger" class="w-full h-full object-cover">
+          <span class="absolute top-3 left-3 bg-[#DCFCE7] text-[#15803D] text-xs font-bold px-3 py-1.5 rounded-full shadow-sm tracking-wide">FOUND</span>
+        </div>
+        <div class="p-4 space-y-4">
+          <div class="space-y-1">
+            <h3 class="text-zinc-900 text-base font-bold truncate">Charger Laptop Asus</h3>
+            <div class="flex items-center gap-2 text-stone-600 text-xs font-medium">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg>
+              Lab. Komputer Dasar
+            </div>
+          </div>
+          <a href="detail-found.html" class="block text-center w-full py-2.5 bg-[#855300] hover:bg-[#6c4300] text-white text-xs font-bold rounded-lg shadow-sm transition-all duration-150 active:scale-[0.97] cursor-pointer">Lihat Detail</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="flex justify-center items-center gap-1.5 pt-6">
+      <button class="size-9 rounded-lg border border-stone-300 bg-white flex items-center justify-center text-stone-500 hover:bg-stone-50 transition cursor-pointer">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="size-4"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" /></svg>
+      </button>
+      <button class="size-9 rounded-lg bg-container-amber text-white font-bold text-sm shadow-sm cursor-pointer">1</button>
+      <button class="size-9 rounded-lg border border-stone-200 bg-white text-stone-600 font-semibold text-sm hover:bg-stone-50 transition cursor-pointer">2</button>
+      <button class="size-9 rounded-lg border border-stone-200 bg-white text-stone-600 font-semibold text-sm hover:bg-stone-50 transition cursor-pointer">3</button>
+      <span class="px-1 text-stone-400 text-sm font-medium">...</span>
+      <button class="size-9 rounded-lg border border-stone-200 bg-white text-stone-600 font-semibold text-sm hover:bg-stone-50 transition cursor-pointer">12</button>
+      <button class="size-9 rounded-lg border border-stone-300 bg-white flex items-center justify-center text-stone-500 hover:bg-stone-50 transition cursor-pointer">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="size-4"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" /></svg>
+      </button>
+    </div>
+
+  </main>
+
+  <footer class="bg-white border-t border-zinc-100">
+    <div class="max-w-7xl mx-auto px-6 py-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div class="text-center sm:text-left">
+        <span class="text-primary-amber font-bold text-lg">L & F FILKOM</span>
+        <p class="text-stone-700 text-xs mt-0.5">© 2026 FILKOM UB. The Journey of Recovery.</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-4 text-xs text-stone-700 font-medium">
+        <a href="index.html" class="hover:text-primary-amber transition">Home</a>
+        <a href="barang.html" class="hover:text-primary-amber transition">Items</a>
+        <a href="index.html#form-section" class="hover:text-primary-amber transition">Post</a>
+        <a href="#" class="hover:text-primary-amber transition">Contact Person</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function filterStatus(status) {
+      const cards = document.querySelectorAll('.item-card');
+      const buttons = {
+        all: document.getElementById('btn-all'),
+        lost: document.getElementById('btn-lost'),
+        found: document.getElementById('btn-found')
+      };
+
+      Object.keys(buttons).forEach(key => {
+        buttons[key].className = "px-4 py-1.5 rounded-md text-xs font-bold tracking-wide transition text-stone-600 hover:text-stone-900 cursor-pointer";
+      });
+
+      buttons[status].className = "px-4 py-1.5 rounded-md text-xs font-bold tracking-wide transition shadow-sm bg-white text-primary-amber cursor-pointer";
+
+      cards.forEach(card => {
+        const cardStatus = card.getAttribute('data-status');
+        if (status === 'all') {
+          card.style.display = 'flex';
+        } else if (status === 'lost' && cardStatus === 'lost') {
+          card.style.display = 'flex';
+        } else if (status === 'found' && cardStatus === 'found') {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

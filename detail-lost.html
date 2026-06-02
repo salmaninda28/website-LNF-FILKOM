@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Barang Hilang - L&F FILKOM</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary-amber': '#855300',
+            'container-amber': '#E5A432',
+            'secondary-brown': '#695D4A',
+            'surface-bg': '#FAF9F6',
+            'status-lost': '#FEE2E2',
+            'text-lost': '#B91C1C'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface-bg font-sans text-zinc-900 min-h-screen flex flex-col justify-between">
+
+  <nav class="bg-white/80 border-b border-stone-200 backdrop-blur-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex justify-between h-16 items-center">
+        <div class="flex-shrink-0 flex items-center">
+          <span class="text-[#E5A432] font-bold text-lg tracking-wide">L & F FILKOM</span>
+        </div>
+        <div class="flex space-x-6 text-sm">
+          <a href="index.html" class="text-stone-500 hover:text-primary-amber font-semibold py-1 transition">Beranda</a>
+          <a href="barang.html" class="border-b-2 border-primary-amber text-primary-amber font-bold py-1">Barang</a>
+          <a href="index.html#form-section" class="text-stone-500 hover:text-primary-amber font-semibold py-1 transition">Posting</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex-grow w-full">
+    
+    <div class="mb-6">
+      <a href="barang.html" class="inline-flex items-center gap-2 text-sm font-semibold text-stone-600 hover:text-primary-amber transition">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="size-4"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" /></svg>
+        Kembali ke Katalog
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+      
+      <div class="lg:col-span-2 space-y-6">
+        
+        <div class="bg-zinc-100 rounded-xl border border-stone-200 shadow-sm overflow-hidden relative h-96">
+          <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1000&q=80" alt="MacBook Air M2" class="w-full h-full object-cover">
+          <span class="absolute top-4 left-4 bg-status-lost text-text-lost text-xs font-bold px-4 py-1.5 rounded-full shadow-md tracking-wide">LOST</span>
+        </div>
+
+        <div class="p-6 bg-white rounded-xl border border-stone-200/60 shadow-sm space-y-4">
+          <div class="flex items-center gap-2 text-stone-500 text-xs font-semibold">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
+            Dilaporkan pada: 24 April 2026
+          </div>
+          
+          <h1 class="text-2xl sm:text-3xl font-bold text-zinc-900 leading-tight">MacBook Air M2 Silver (Stiker FILKOM)</h1>
+          
+          <div class="p-4 bg-stone-50 rounded-lg border border-stone-200 flex items-start gap-3">
+            <span class="text-primary-amber mt-0.5">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg>
+            </span>
+            <div>
+              <h4 class="text-zinc-900 text-sm font-bold">Terakhir Terlihat</h4>
+              <p class="text-stone-600 text-sm mt-0.5">Ruang Kelas 2.3, Gedung F FILKOM UB</p>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-2">
+            <h3 class="text-zinc-900 text-base font-semibold">Deskripsi Detail</h3>
+            <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+              Telah hilang sebuah laptop MacBook Air M2 warna Silver. Ciri-ciri khusus terdapat stiker logo FILKOM berwarna kuning di pojok kanan bawah casing. Terakhir digunakan di Gedung F jam 14.00 WIB. Bagi yang menemukan atau memiliki informasi mohon segera hubungi pemilik. Ada imbalan bagi yang mengembalikan.
+            </p>
+          </div>
+        </div>
+
+        <div class="p-6 bg-white rounded-xl border border-stone-200/60 shadow-sm space-y-6">
+          <h3 class="text-zinc-900 text-lg font-semibold">Diskusi Publik</h3>
+          
+          <div class="space-y-4">
+            <div class="flex items-start gap-4">
+              <div class="size-10 bg-orange-100 rounded-full flex items-center justify-center text-orange-800 font-bold text-sm shrink-0">
+                S
+              </div>
+              <div class="flex-1 p-4 bg-stone-50 rounded-xl border border-stone-100 space-y-1">
+                <div class="flex justify-between items-center">
+                  <span class="text-zinc-900 text-sm font-bold">Salma Ninda</span>
+                  <span class="text-stone-500 text-xs font-semibold">2 jam yang lalu</span>
+                </div>
+                <p class="text-stone-600 text-sm leading-relaxed">
+                  Tadi saya lihat ada laptop di meja paling belakang r.2.3 sekitar jam 3 sore, tapi kurang tau itu punya siapa.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 pt-2">
+              <div class="size-10 bg-stone-200 rounded-full flex items-center justify-center text-stone-600 font-bold text-sm shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" /></svg>
+              </div>
+              <div class="flex-1 space-y-3">
+                <textarea rows="3" placeholder="Tulis komentar atau informasi..." class="w-full p-4 bg-stone-50 border border-stone-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-container-amber transition"></textarea>
+                <div class="flex justify-end">
+                  <button class="px-5 py-2 bg-primary-amber hover:bg-amber-900 text-white text-xs font-bold rounded-lg transition shadow-sm cursor-pointer">
+                    Kirim Informasi
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="space-y-6">
+        
+        <div class="p-5 bg-amber-500 rounded-xl border border-yellow-600/20 shadow-sm space-y-4">
+          <div class="space-y-1">
+            <h3 class="text-yellow-950 text-lg font-bold">Temukan Barang Ini?</h3>
+            <p class="text-yellow-950/80 text-xs sm:text-sm leading-relaxed">
+              Bantu pemilik mendapatkan kembali barangnya. Hubungi melalui WhatsApp untuk koordinasi pengembalian.
+            </p>
+          </div>
+          <div class="space-y-2">
+            <a href="https://wa.me/628123456789" target="_blank" class="flex items-center justify-center gap-2 w-full py-3.5 bg-green-600 hover:bg-green-700 text-white text-sm font-bold rounded-xl transition shadow-md">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="size-5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-2.824-1.802-5.194-4.174-7-7l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" /></svg>
+              Hubungi Pemilik (WhatsApp)
+            </a>
+            <button class="flex items-center justify-center gap-2 w-full py-2.5 bg-white/20 hover:bg-white/30 text-yellow-950 text-sm font-bold rounded-xl border border-yellow-800/20 transition cursor-pointer">
+              Bagikan ke Teman
+            </button>
+          </div>
+        </div>
+
+        <div class="p-5 bg-white rounded-xl border border-stone-200/60 shadow-sm space-y-4">
+          <div class="flex items-center gap-2 pb-2 border-b border-stone-100">
+            <span class="text-primary-amber">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" /></svg>
+            </span>
+            <h3 class="text-zinc-900 text-base font-semibold">Klaim Barang</h3>
+          </div>
+          <p class="text-stone-600 text-xs leading-relaxed">
+            Untuk memastikan barang telah kembali, silakan masukkan kode verifikasi yang telah dibuat oleh Penemu.
+          </p>
+          <div class="space-y-3">
+            <div>
+              <label class="text-zinc-900 text-xs font-semibold block mb-1">Kode Verifikasi</label>
+              <input type="text" placeholder="Masukkan kode verifikasi..." class="w-full p-3 bg-stone-50 border border-stone-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-container-amber transition">
+            </div>
+            <button class="w-full py-2.5 bg-primary-amber hover:bg-amber-900 text-white text-xs font-bold rounded-lg transition shadow-sm cursor-pointer">
+              Verifikasi Kepemilikan
+            </button>
+          </div>
+        </div>
+
+        <div class="p-5 bg-white rounded-xl border border-stone-200/60 shadow-sm space-y-4">
+          <div class="flex justify-between items-center">
+            <div class="flex items-center gap-2">
+              <span class="text-primary-amber">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 21l8.982-8.982m-2.832-2.245L16 5l-8.982 8.982" /></svg>
+              </span>
+              <h3 class="text-zinc-900 text-base font-semibold">Smart Suggestion</h3>
+            </div>
+            <span class="bg-amber-500 text-yellow-950 text-[10px] font-bold px-2 py-0.5 rounded-sm">BARU</span>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex gap-3 p-2 hover:bg-stone-50 rounded-lg transition duration-200">
+              <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=150&q=80" alt="Laptop" class="w-16 h-16 object-cover rounded-lg bg-stone-100 shrink-0">
+              <div class="flex flex-col justify-center space-y-1">
+                <span class="text-[10px] font-bold text-text-lost uppercase tracking-wide">LOST</span>
+                <h4 class="text-zinc-900 text-xs font-semibold line-clamp-1">Laptop Silver di Gazebo</h4>
+                <p class="text-stone-500 text-[11px]">Ditemukan 1 jam lalu</p>
+              </div>
+            </div>
+            <div class="flex gap-3 p-2 hover:bg-stone-50 rounded-lg transition duration-200">
+              <img src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=150&q=80" alt="Laptop" class="w-16 h-16 object-cover rounded-lg bg-stone-100 shrink-0">
+              <div class="flex flex-col justify-center space-y-1">
+                <span class="text-[10px] font-bold text-text-lost uppercase tracking-wide">LOST</span>
+                <h4 class="text-zinc-900 text-xs font-semibold line-clamp-1">MacBook Pro Space Gray</h4>
+                <p class="text-stone-500 text-[11px]">Ditemukan di Kantin</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-stone-100 text-center">
+            <a href="barang.html" class="text-xs font-bold text-primary-amber hover:text-amber-900 transition block w-full">
+              Lihat Semua Barang
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="bg-white border-t border-stone-200 mt-12">
+    <div class="max-w-7xl mx-auto px-6 py-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div class="text-center sm:text-left">
+        <span class="text-primary-amber font-bold text-lg">L & F FILKOM</span>
+        <p class="text-stone-700 text-xs mt-0.5">© 2026 FILKOM UB. The Journey of Recovery.</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-4 text-xs text-stone-700 font-medium">
+        <a href="index.html" class="hover:text-primary-amber transition">Home</a>
+        <a href="barang.html" class="hover:text-primary-amber transition">Items</a>
+        <a href="index.html#form-section" class="hover:text-primary-amber transition">Post</a>
+        <a href="#" class="hover:text-primary-amber transition">Contact Person</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
